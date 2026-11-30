@@ -1,20 +1,16 @@
 # Peter Christian Agbenyega — Technical Evidence Portfolio
 
-This repository contains the public portfolio for `petercagbenyega.com`. It presents cloud security, DevSecOps, and resilience reference work in a format intended for technical review and public-interest documentation.
+This repository publishes [Peter Christian Agbenyega’s portfolio](https://petercagbenyega.com), focused on AI infrastructure security for regulated and mission-critical systems.
 
 ## Overview
 
-The portfolio is organized around public reference architectures that address preventable cloud risk:
+The portfolio connects three engineering decisions: what a workload or automated tool is allowed to do, what a reviewer needs to approve a change, and how operators can recover when a system fails.
 
-- secure cloud baselines
-- Kubernetes platform security
-- control-oriented cloud governance
-- multi-region resilience
-- secure software delivery
+- [OrphanProof](https://github.com/Peter-Agbenyega/cloud-nexus-orphanproof): hackathon prototype that assembles evidence about potentially idle cloud resources for human review.
+- [LineageGuard](https://github.com/Peter-Agbenyega/cloud-nexus-lineageguard): release-review prototype, with deterministic fixtures and a documented read-only DataHub demo.
+- The catalog below covers cloud foundations, Kubernetes, governance controls, multi-region recovery, and secure software delivery.
 
-## Problem Statement
-
-Cloud misconfiguration, weak identity boundaries, missing logging, and insecure delivery paths remain common causes of avoidable breach exposure. This repository documents reference architectures that translate those concerns into reviewable technical patterns.
+Reference designs, prototypes, and authorized labs are labeled separately. Public source and demos do not establish production use, formal compliance, or client adoption.
 
 ## Reference Architecture Catalog
 

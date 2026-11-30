@@ -2012,3 +2012,33 @@ svg {
   padding: 0 !important;
   width: auto !important;
 }
+
+/* The portfolio headline is longer than the former name-only hero. */
+#hero .hero-copy h1 {
+  font-size: clamp(2.65rem, 5.1vw, 4.9rem);
+  max-width: 15ch;
+  text-wrap: balance;
+}
+
+#hero .hero-stats .stat-label {
+  margin-top: 0;
+}
+
+#resume {
+  scroll-margin-top: 6rem;
+}
+
+@media (max-width: 640px) {
+  #hero .hero-copy {
+    max-width: 100%;
+  }
+
+  #hero .hero-copy h1 {
+    font-size: clamp(2rem, 9vw, 3.35rem);
+    max-width: 17ch;
+  }
+}
+
+.resume-credentials {
+  align-self: center;
+}
