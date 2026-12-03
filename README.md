@@ -1,12 +1,12 @@
 # Peter Christian Agbenyega — Technical Evidence Portfolio
 
-This repository publishes [Peter Christian Agbenyega’s portfolio](https://petercagbenyega.com), focused on AI infrastructure security for regulated and mission-critical systems.
+This repository publishes [Peter Christian Agbenyega’s portfolio](https://petercagbenyega.com), focused on AWS cloud security, DevSecOps and security automation, Purple Team validation, and healthcare cloud security.
 
 ## Overview
 
-The portfolio connects three engineering decisions: what a workload or automated tool is allowed to do, what a reviewer needs to approve a change, and how operators can recover when a system fails.
+The portfolio connects AWS identity and infrastructure guardrails with secure release workflows, detection and recovery evidence, and healthcare-specific data protection in independent study and labs.
 
-- [OrphanProof](https://github.com/Peter-Agbenyega/cloud-nexus-orphanproof): hackathon prototype that assembles evidence about potentially idle cloud resources for human review.
+- [OrphanProof](https://github.com/Peter-Agbenyega/cloud-nexus-orphanproof): cloud security automation prototype that assembles evidence about potentially idle AWS resources for human review.
 - [LineageGuard](https://github.com/Peter-Agbenyega/cloud-nexus-lineageguard): release-review prototype, with deterministic fixtures and a documented read-only DataHub demo.
 - The catalog below covers cloud foundations, Kubernetes, governance controls, multi-region recovery, and secure software delivery.
 
