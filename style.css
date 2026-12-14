@@ -2042,3 +2042,19 @@ svg {
 .resume-credentials {
   align-self: center;
 }
+
+.spectrum-project {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 27%;
+  gap: 2rem;
+  align-items: center;
+  scroll-margin-top: 7rem;
+}
+.spectrum-links { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
+.spectrum-plot { color: #a9c4cf; text-align: right; }
+.spectrum-plot svg { display: block; width: 100%; margin-bottom: .4rem; }
+@media (max-width: 760px) {
+  .spectrum-project { grid-template-columns: minmax(0, 1fr); }
+  .spectrum-plot { display: none; }
+}

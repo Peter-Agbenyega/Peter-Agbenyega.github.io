@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spectrum Rank · Peter Christian Agbenyega</title>
+<style>
+:root{--ink:#102c38;--green:#016451;--gold:#ffae86;--glass:#73e7c8;--muted:#47616a;--paper:#fbfaf5;--line:#cbd9d5;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+.wrap{margin:auto;width:min(1080px,90vw)}header{background:var(--ink);color:#fffdf7;padding:28px 0 42px}nav,.intro,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:18px}
+nav{border-bottom:1px solid #45606b;padding-bottom:18px;font-size:14px}nav span{color:var(--glass);font:12px var(--mono);letter-spacing:.08em}.intro{padding-top:32px}h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,6vw,78px);line-height:1.1;letter-spacing:-.064em;font-weight:650}header p{margin-top:13px;color:#deebef;font-size:18px;max-width:570px}h2{font-size:clamp(27px,3.2vw,38px);letter-spacing:-.045em;line-height:1.14;font-weight:650}
+.spectrum{width:32%;max-width:310px}.spectrum svg{display:block;width:100%}.spectrum small{color:#c4d7d8;font:10px var(--mono);display:block;text-align:right;margin-top:8px}
+.eyebrow{font:600 12px/1.4 var(--mono);color:var(--green);letter-spacing:.085em;margin:0 0 10px;text-transform:uppercase}
+section{padding:40px 0;border-bottom:1px solid var(--line)}.introtext{font-size:16px;margin:12px 0 20px;max-width:810px;color:var(--muted)}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.switch{display:flex;gap:4px;flex-wrap:wrap}button{cursor:pointer;background:#ebefe9;padding:12px 16px;font:600 14px system-ui;color:var(--ink);border:1px solid transparent;border-radius:7px}button:hover{border-color:var(--green)}button[aria-pressed=true]{background:var(--ink);color:white}
+label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer}input{accent-color:var(--green);width:18px;height:18px;margin:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d16729;outline-offset:3px}
+.lab{display:grid;grid-template-columns:1.13fr 1fr;border:1px solid var(--line);margin-top:18px;border-radius:12px;overflow:hidden;background:white}
+.panel{padding:26px 28px}.result{border-left:1px solid var(--line);background:#e6f3ec}.panel h3{font-size:17px;letter-spacing:-.03em}
+.axis{position:relative;height:139px;margin:26px 14px 30px 34px;border-bottom:1px solid #92aba9;background:repeating-linear-gradient(90deg,#dfe9e5 0 1px,transparent 1px 25%)}
+.bound{position:absolute;background:#a3e4ce72;top:-8px;bottom:0;border-left:1px dashed var(--green);border-right:1px dashed var(--green)}
+.band{position:absolute;height:12px;border-radius:2px;background:var(--green)}
+.band.odd{background:#c35a20}.band.tie{background:#687987}
+.axis span{position:absolute;font:12px var(--mono);color:#425d63;white-space:nowrap}.axis .number{left:-33px}.axis .tick{top:147px;transform:translateX(-50%);font-size:11px}
+.verdict{font:bold 15px/1.4 var(--mono);color:var(--green);margin:12px 0 5px}
+.note{font-size:14px;color:var(--muted);line-height:1.48}
+.order{display:grid;grid-template-columns:63px repeat(5,minmax(0,1fr));align-items:center;gap:6px;margin-top:13px}.order small{font:12px var(--mono);color:var(--muted)}.order span{font:bold 18px var(--mono);padding:9px 0;text-align:center;border-radius:5px;background:#fff;color:#234453;border:1px solid #ccded6}.order .move{background:#c0eddf;border-color:#8ccfba;color:#06513e}.order .answer{background:var(--ink);color:white;border-color:var(--ink)}.order .blank{background:none;border:1px dashed #aabfb7;color:#677674}
+.score{display:flex;align-items:center;gap:12px;font-size:15px;margin:18px 0 12px;font-weight:650}.score strong{font-size:24px;letter-spacing:-.045em;line-height:1.2}
+.tip{font-size:14px;margin-top:14px;color:var(--muted)}.history{display:grid;grid-template-columns:1fr 1.05fr;gap:52px}.history h2{margin-bottom:17px}.history p:not(.eyebrow){margin-bottom:12px}.tablebox{align-self:center}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-bottom:16px}caption{text-align:left;color:var(--green);font:600 12px var(--mono);letter-spacing:.03em;margin-bottom:9px}th,td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left;padding-left:0}th{font-size:14px}td:last-child{font-weight:650;color:var(--green)}
+footer{padding:26px 0 32px;font-size:13px;color:var(--muted)}a{color:var(--green);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+@media(max-width:790px){.lab,.history{grid-template-columns:1fr}.result{border-left:0;border-top:1px solid var(--line)}.history{gap:14px}.panel{padding:22px 20px}.spectrum{width:28%}.intro{gap:8px}.axis{margin-right:21px}.controls{gap:12px}section{padding:30px 0}footer{align-items:flex-start;flex-direction:column;gap:7px}}
+@media(max-width:560px){.spectrum{display:none}nav{font-size:13px;align-items:flex-start;flex-direction:column;gap:5px}nav span{font-size:11px}.intro{padding-top:20px}header{padding:21px 0 26px}header p{font-size:16px}button{font-size:12px;padding:10px 9px}.score{flex-wrap:wrap;gap:6px}.score strong{font-size:20px}.order{grid-template-columns:49px repeat(5,minmax(0,1fr));gap:4px}.panel{padding:19px 16px}th,td{font-size:13px}.axis .tick{font-size:10px}.axis{margin-left:30px}.verdict{font-size:14px}}
+nav a{color:inherit;font-weight:600}nav{flex-wrap:wrap}</style></head>
+<body><header><div class="wrap"><nav><a href="../#spectrum-rank">← Peter Christian Agbenyega</a><span>CASMI 2026 &nbsp; / &nbsp; <a href="case-study.pdf">Case study (PDF)</a></span></nav>
+<div class="intro"><div><h1>Spectrum Rank</h1><p>How do you rank possible molecules when repeated mass measurements disagree?</p></div><div class="spectrum"><svg id="spectrum" viewBox="0 0 300 92" aria-hidden="true"></svg><small>ILLUSTRATIVE SPECTRUM</small></div></div></div></header>
+<main class="wrap">
+<section><p class="eyebrow">01 &nbsp; / &nbsp; Interactive example · synthetic data</p><h2>Change the readings. Watch the ranking.</h2>
+<p class="introtext">Three readings give a range of possible masses. Try different patterns, then remove candidate E to see what happens when the right answer never reaches the ranking step.</p>
+<div class="controls"><div class="switch" role="group" aria-label="Measurement pattern"><button data-n="0" aria-pressed="false">All agree</button><button data-n="1" aria-pressed="true">One outlier</button><button data-n="2" aria-pressed="false">Two groups tie</button></div><label><input type="checkbox" id="available" checked>Include E in the candidate pool</label></div>
+<noscript>Enable JavaScript to explore the synthetic example. The historical results are below.</noscript>
+<div class="lab"><div class="panel"><h3>Neutral mass ranges in daltons</h3><div id="axis" class="axis" role="img" aria-label="Mass intervals"></div><p class="verdict" id="range"></p><p class="note" id="explain"></p></div>
+<div class="panel result" aria-live="polite"><h3>Candidate order</h3><div id="before" class="order"></div><div id="after" class="order"></div><div id="score" class="score"></div><p class="note" id="why"></p></div></div>
+<p class="tip">A, B and D have spectral evidence, so they stay in place. C and E have only structure data and start tied. The example uses E as the correct answer only after ranking.</p>
+</section>
+<section class="history"><div><p class="eyebrow">02 &nbsp; / &nbsp; Measured project results</p><h2>Why doubling the search limit didn’t help</h2>
+<p>I raised the limit from 5,000 to 10,000 candidates. All 355 missing identities I was tracking still went missing. I traced five cases through the database and checked all 355 against both available sources. Neither source contained any of them for this validation panel.</p>
+<p>I restored the 5,000 limit and changed how the system handles conflicting readings and tied candidates. It recovered three answers from separate fallback cases. The original 355 remained missing.</p></div>
+<div class="tablebox"><table><caption>LOCAL PANEL B &nbsp; / &nbsp; 400 MOLECULES</caption><thead><tr><th scope="col">Metric</th><th scope="col">V3</th><th scope="col">V4.31</th></tr></thead>
+<tbody><tr><th scope="row">Correct identity in pool</th><td>28</td><td>31</td></tr><tr><th scope="row">Correct at rank 1</th><td>0</td><td>4</td></tr><tr><th scope="row">Correct in top 25</th><td>15</td><td>19</td></tr><tr><th scope="row">MRR@25</th><td>0.005191</td><td>0.013648</td></tr></tbody></table>
+<p class="note">MRR@25 averages reciprocal ranks over all queries. A correct first guess earns 1, a second earns ½, and an answer outside the top 25 earns 0.</p>
+<p class="note"><b>Release record.</b> V3 scored 0.134 on Kaggle’s public leaderboard. V4.31 was evaluated locally on different data. It passed a separate 550-query synthetic stress test with three fallbacks and audit warnings. A full offline run and independent confirmation remain open.</p></div></section></main>
+<footer class="wrap"><span>Personal engineering project · AI assistance from OpenAI Codex</span><span><a href="https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra">Enveda CASMI 2026</a> &nbsp; / &nbsp; <a href="https://doi.org/10.5281/zenodo.13692394">COCONUT 2.0</a></span></footer>
+<script>
+const $=s=>document.getElementById(s)
+const peaks=[6,10,4,17,7,26,9,5,19,49,8,10,3,9,15,4,78,25,6,8,12,40,6,29,5,11,4,18,61,24,5,12,7,9,20,4,14]
+$('spectrum').innerHTML=peaks.map((v,i)=>'<rect x="'+(3+i*8)+'" y="'+(91-v)+'" width="3" height="'+v+'" fill="'+(v>42?'#ffae86':'#73e7c8')+'"/>').join('')+'<path d="M0 91H300" stroke="#8dbdb8"/>'
+const patterns=[[[-5,5],[-4,4],[-3,3]],[[-5,5],[-4,4],[7,12]],[[-5,-1],[-2,2],[1,5]]]
+let mode=1
+const mass=x=>(200+x/1000).toFixed(3),pct=x=>5*(x+6)+'%'
+function consensus(w){
+ const groups=[...new Set(w.map(([x])=>w.map(([l,h],i)=>x>=l&&x<=h?String(i):'').join('')))]
+ const best=Math.max(...groups.map(s=>s.length)),winners=groups.filter(s=>s.length===best)
+ if(2*best<=w.length||winners.length!==1)return null
+ const ids=[...winners[0]].map(Number)
+ return {lo:Math.max(...ids.map(i=>w[i][0])),hi:Math.min(...ids.map(i=>w[i][1])),ids}
+}
+function render(){
+ const w=patterns[mode], hit=consensus(w), include=$('available').checked
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.n)===mode))
+ let chart=hit?'<div class="bound" style="left:'+pct(hit.lo)+';width:'+((hit.hi-hit.lo)*5)+'%"></div>':''
+ w.forEach(([l,h],i)=>{chart+='<span class="number" style="top:'+(11+i*42)+'px">R'+(i+1)+'</span><div class="band '+(!hit?'tie':hit.ids.includes(i)?'':'odd')+'" style="left:'+pct(l)+';width:'+((h-l)*5)+'%;top:'+(12+i*42)+'px" title="'+mass(l)+' to '+mass(h)+' Da"></div>'})
+ for(let x=-6;x<=14;x+=10) chart+='<span class="tick" style="left:'+pct(x)+'">'+mass(x)+'</span>'
+ $('axis').innerHTML=chart
+ $('axis').setAttribute('aria-label',w.map(([l,h],i)=>'Reading '+(i+1)+' from '+mass(l)+' to '+mass(h)+' daltons').join('. '))
+ $('range').textContent=hit?mass(hit.lo)+' – '+mass(hit.hi)+' Da':'No unique majority'
+ $('explain').textContent=['All three readings overlap. Their shared range gives a target mass of 200.000 Da.','Readings 1 and 2 agree. The third is outside their shared range. The midpoint is 200.000 Da.','Readings 1 and 2 overlap, as do 2 and 3. Neither pair has stronger support, so the system leaves the order alone.'][mode]
+ const order=include?['A','B','C','D','E']:['A','B','C','D'],ranked=order.slice()
+ if(hit){
+ const target=200+(hit.lo+hit.hi)/2000, m={C:200.003,E:200.0001}
+ const err=k=>Math.abs(m[k]-target)/target*1e6, slots=order.map((k,i)=>k in m?i:-1).filter(i=>i>=0)
+ const sorted=slots.map(i=>order[i]).sort((a,b)=>err(a)-err(b))
+ slots.forEach((slot,i)=>ranked[slot]=sorted[i])
+ }
+ function display(id,arr,title){$(id).innerHTML='<small>'+title+'</small>'+Array.from({length:5},(_,i)=>'<span class="'+(!arr[i]?'blank':arr[i]==='E'?'answer':arr[i]==='C'?'move':'')+'">'+(arr[i]||'–')+'</span>').join('')}
+ display('before',order,'Before');display('after',ranked,'After')
+ const pos=ranked.indexOf('E')+1
+ $('score').innerHTML='<strong>'+(pos?'E ranks '+pos+(pos===3?'rd':'th'):'E is missing')+'</strong><span>RR@25 = '+(pos?1/pos:0).toFixed(3)+'</span>'
+ $('why').textContent=!pos?'Ranking can only reorder available candidates. If E is absent, even perfect mass agreement earns zero for this example.':!hit?'With no single supported target, E stays fifth. The reciprocal rank for this query is 1 ÷ 5.':'E is 0.5 parts per million from the target. C is 15 parts per million away. E moves ahead of C while D stays fourth.'
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{mode=+b.dataset.n;render()})
+$('available').onchange=render;render()
+</script></body></html>
